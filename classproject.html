@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Transport Pass Request System">
+  <title>CampusRide | Transport Pass Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CampusRide home">
+      <span class="brand-mark">CR</span>
+      <span><strong>CampusRide</strong><small>Student Transport Portal</small></span>
+    </a>
+    <span class="topbar-label">STUDENT SERVICES</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">TRANSPORT SERVICES</p>
+        <h1>Transport Pass Requests</h1>
+        <p class="welcome-copy">Submit a request, review your application records and track request status.</p>
+      </div>
+      <div class="welcome-icon" aria-hidden="true">BUS</div>
+    </section>
+
+    <section class="stats" aria-label="Application summary">
+      <article class="stat-card">
+        <span class="stat-label">Total requests</span>
+        <strong id="totalCount">0</strong>
+        <span class="stat-note">All applications</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Pending</span>
+        <strong id="pendingCount">0</strong>
+        <span class="stat-note">Awaiting review</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Approved</span>
+        <strong id="approvedCount">0</strong>
+        <span class="stat-note">Approved requests</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Rejected</span>
+        <strong id="rejectedCount">0</strong>
+        <span class="stat-note">Not approved</span>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel form-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">NEW APPLICATION</p>
+            <h2>Request a transport pass</h2>
+          </div>
+          <span class="step-badge">01</span>
+        </div>
+
+        <form id="passForm">
+          <div class="field">
+            <label for="studentName">Student name</label>
+            <input id="studentName" name="studentName" type="text" maxlength="60"
+                   placeholder="Enter your full name" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="registration">Registration number</label>
+            <input id="registration" name="registration" type="text" maxlength="25"
+                   placeholder="e.g. 12600000" required>
+          </div>
+
+          <div class="field">
+            <label for="route">Transport route</label>
+            <select id="route" name="route" required>
+              <option value="">Select a route</option>
+              <option>Campus to City Centre</option>
+              <option>Campus to Railway Station</option>
+              <option>Campus to Bus Stand</option>
+              <option>Other route</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="duration">Pass duration</label>
+            <select id="duration" name="duration" required>
+              <option value="">Select duration</option>
+              <option>Monthly</option>
+              <option>Semester</option>
+              <option>Yearly</option>
+            </select>
+          </div>
+
+          <button class="button button-primary full-width" type="submit">Submit request</button>
+          <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="privacy-note">Please check your details before submitting your request.</p>
+      </section>
+
+      <section class="panel records-panel">
+        <div class="section-heading records-heading">
+          <div>
+            <p class="eyebrow">REQUEST MANAGEMENT</p>
+            <h2>Application records</h2>
+          </div>
+          <span class="record-count" id="visibleCount">0 records</span>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <label class="visually-hidden" for="searchInput">Search applications</label>
+            <input id="searchInput" type="search" placeholder="Search name or registration no.">
+          </div>
+          <div>
+            <label class="visually-hidden" for="statusFilter">Filter by status</label>
+            <select id="statusFilter">
+              <option value="All">All statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Registration no.</th>
+                <th>Route / duration</th>
+                <th>Status</th>
+                <th>Update status</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon">—</div>
+            <strong>No applications yet</strong>
+            <p>Submitted requests will appear here.</p>
+          </div>
+        </div>
+        <p class="table-note">This demonstration stores records in this browser only.</p>
+      </section>
+    </div>
+
+    <section class="status-sections" aria-label="Students grouped by status">
+      <article class="status-section pending-section">
+        <div class="status-section-heading">
+          <h2>Pending students</h2>
+          <span id="pendingListCount">0</span>
+        </div>
+        <div id="pendingList" class="student-list"></div>
+      </article>
+
+      <article class="status-section approved-section">
+        <div class="status-section-heading">
+          <h2>Approved students</h2>
+          <span id="approvedListCount">0</span>
+        </div>
+        <div id="approvedList" class="student-list"></div>
+      </article>
+
+      <article class="status-section rejected-section">
+        <div class="status-section-heading">
+          <h2>Rejected students</h2>
+          <span id="rejectedListCount">0</span>
+        </div>
+        <div id="rejectedList" class="student-list"></div>
+      </article>
+    </section>
+
+    
+  </main>
+
+</body>
+</html>
